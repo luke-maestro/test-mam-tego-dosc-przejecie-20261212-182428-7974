@@ -1,0 +1,14 @@
+name = "test-mam-tego-dosc-przejecie-20261212-182428-7974"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[assets]
+directory = "./strona"
+binding = "ASSETS"
+
+[vars]
+ADRES_ZAMOWIEN = "https://zamowienia.kawiarnia-pod-lipa.example.com"
+
+[previews.vars]
+ADRES_ZAMOWIEN = "https://zamowienia-podglad.kawiarnia-pod-lipa.example.com"

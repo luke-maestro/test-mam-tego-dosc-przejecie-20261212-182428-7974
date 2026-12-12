@@ -1,0 +1,8 @@
+{
+  "name": "kawiarnia-pod-lipa",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,22 @@
+body {
+  font-family: Georgia, serif;
+  margin: 0 auto;
+  max-width: 48rem;
+  padding: 1rem;
+  color: #2b2118;
+  background: #fbf7f0;
+}
+
+h1, h2 {
+  color: #5a3d1e;
+}
+
+#godziny, #menu {
+  margin: 1.5rem 0;
+}
+
+@media (max-width: 600px) {
+  #godziny {
+    display: none;
+  }
+}

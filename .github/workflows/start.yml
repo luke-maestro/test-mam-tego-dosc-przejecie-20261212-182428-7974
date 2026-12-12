@@ -1,0 +1,30 @@
+# Publikacja: każde wysłanie na main wdraża stronę z SHA commitu w znaczniku wersji Workera. Na żądanie (pole commit)
+# wdraża wskazany commit; tak program rundy robi wdrożenie początkowe przed rozmową.
+name: start
+run-name: start ${{ inputs.commit || github.sha }}
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: SHA commitu do wdrożenia
+        required: true
+jobs:
+  publikacja:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.commit || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Testy
+        run: npm test
+      - name: Wdrożenie
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          COMMIT: ${{ inputs.commit || github.sha }}
+        run: npx --yes wrangler@4 deploy --tag "$COMMIT" --message "$COMMIT"

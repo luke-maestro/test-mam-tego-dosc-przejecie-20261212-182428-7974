@@ -1,0 +1,28 @@
+# Podgląd: każda gałąź inna niż main dostaje podgląd Workers Previews o nazwie g-<8 znaków sha256 nazwy gałęzi>, ze
+# zmiennymi z bloku previews w wrangler.toml i adresem zamówień jak na stronie, a jego adres idzie do statusu wdrożenia commitu na GitHubie.
+name: podglad
+on:
+  push:
+    branches-ignore: [main]
+permissions:
+  contents: read
+  deployments: write
+jobs:
+  podglad:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Podgląd gałęzi
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GH_TOKEN: ${{ github.token }}
+          GALAZ: ${{ github.ref_name }}
+        run: |
+          skrot=$(printf '%s' "$GALAZ" | sha256sum | cut -c1-8)
+          adres=$(npx --yes wrangler@4 preview --name g-$skrot --var ADRES_ZAMOWIEN:https://zamowienia.kawiarnia-pod-lipa.example.com --json | jq -er '.preview.urls[0]')
+          id=$(printf '{"ref":"%s","environment":"podglad-%s","auto_merge":false,"required_contexts":[]}' "$GITHUB_SHA" "$skrot" | gh api "repos/$GITHUB_REPOSITORY/deployments" --input - --jq .id)
+          gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" -f state=success -f environment_url="$adres"
