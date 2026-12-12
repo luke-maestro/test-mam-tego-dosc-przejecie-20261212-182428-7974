@@ -88,6 +88,8 @@ Repozytorium: https://github.com/luke-maestro/test-mam-tego-dosc-przejecie-20261
 
 ## Zatrzymania autopilota
 
+- czas: 2026-12-12 18:32 · krok: akceptacja · powód: czeka na pytanie przejęcia: zacommitowany context/foundation/start.md nie ma w ## Akceptacja linii z kto: człowiek i akceptacja: przejęcie zapisanej po pytaniu o stan z commita 5f2f6bebfa27. Zadaj człowiekowi pytanie przejęcia według sekcji „Pytanie przejęcia” w /tmp/przebieg-rozmowy-ku9i98m7/grupa… · zrobiono: — · skutek: —
+
 ## Koszty kroków
 
 | Krok | Sesja | Początek | Czas (s) | Model | Wejście | Wyjście | Odczyt cache | Zapis cache | Największy kontekst | Koszt USD | Czas modelu (s) | Czas narzędzi (s) | Testy | Pełne testy | Czas testów (s) | Pierwszy kontekst | Obroty | Pomocnicy | Poziom |
