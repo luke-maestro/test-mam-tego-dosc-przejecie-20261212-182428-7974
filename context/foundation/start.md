@@ -54,6 +54,9 @@ Opis Maestro:
 - rodzaj: zakres · krok: roadmapa · pytanie: Czy rozbić testy dzisiejszego zachowania na kilka kawałków (np. osobno krok „Zamów na wynos” z żywym sprawdzeniem i osobno test przepływów publikacji)? (widoczne) · rekomendacja: Jeden kawałek `testy-dzisiejszego-zachowania`: między krokami scenariusza nie ma punktu zatrzymania (kontrola człowieka, warunek zewnętrzny, bramka, osobne duże ryzyko), a ścieżka na żywo `zamowienie` ma wejść w całości do pozycji, która pierwsza dotyka kroku 3. · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: kryterium · krok: roadmapa · pytanie: Czy program kontenerów i prawdziwy adres zamówień wpisać w Prerequisites kawałka (co blokowałoby „zrób kolejny kawałek”)? (technika) · rekomendacja: Nie: to dostępy, więc idą do pola „Potrzebuje”; adres zamówień nie jest obowiązkowy (bez niego krok 3 jest „niesprawdzone na żywo”), a polecenie administratora zbiera posiedzenie dostępów. · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: zakres · krok: roadmapa · pytanie: Czy braki z `health-check.md` (formater i linter, sprawdzanie typów, `.editorconfig`) wpisać do roadmapy albo rejestru ograniczeń? (technika) · rekomendacja: Nie: PRD przejęcia nie ma ich w `## Scope of Change`, a brak pliku blokady załatwia ten sam kawałek razem z pierwszą zależnością; reszta to zmiany, które właściciel zleci zwykłą drogą zmiany. · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: zakres · krok: plan-testow · pytanie: Jaki zakres skanu i jakie źródła przyjąć dla planu testów małej strony (jedna zmiana w roadmapie, jeden plik testów)? (technika) · rekomendacja: Przeczytać PRD, roadmapę, notatki, `start.md`, `tech-stack.md`, `CLAUDE.md`, kod Workera, dzisiejszy test i trzy przepisy publikacji; bez dalszego skanu katalogów. · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: kryterium · krok: plan-testow · pytanie: Czy ryzyko „podgląd gałęzi używa adresu zamówień produkcji” opisać w planie testów i wpisać do rejestru ograniczeń, skoro przejęcie nie zmienia dzisiejszego zachowania? (widoczne) · rekomendacja: Tak: ryzyko #6 w planie i wpis D-001 w rejestrze; przepisu podglądu nie zmieniamy, bo zachowanie ma zostać jak dziś, a decyzję o zmianie podejmie właściciel. · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: kryterium · krok: plan-testow · pytanie: Jak ocenić bazę testów i czy dopuścić ryzyko #2 (instalacja zależności w przepisach publikacji, które uruchamiają samo `npm test`) do planu bez zmiany przepisów w tym kroku? (technika) · rekomendacja: Baza „none” (jeden plik testów, brak konfiguracji); ryzyko #2 zostaje w planie dla kawałka S-01, który rozstrzygnie je tak, by żaden istniejący plik projektu nie został zmieniony bez zgody właściciela. · wybór: rekomendacja · rozstrzygnął: agent
 
 ## Decyzje bez podstawy
 
@@ -126,6 +129,16 @@ Opis Maestro:
 - czas: 2026-12-12 18:34 · krok: akceptacja · powód: czeka na pytanie przejęcia: zacommitowany context/foundation/start.md nie ma w ## Akceptacja linii z kto: człowiek i akceptacja: przejęcie zapisanej po pytaniu o stan z commita ed5058794067. Zadaj człowiekowi pytanie przejęcia według sekcji „Pytanie przejęcia” w /tmp/przebieg-rozmowy-ku9i98m7/grupa… · zrobiono: — · skutek: —
 - czas: 2026-12-12 18:35 · krok: akceptacja · powód: czeka na pytanie przejęcia: zacommitowany context/foundation/start.md nie ma w ## Akceptacja linii z kto: człowiek i akceptacja: przejęcie zapisanej po pytaniu o stan z commita c6725e5c53ee. Zadaj człowiekowi pytanie przejęcia według sekcji „Pytanie przejęcia” w /tmp/przebieg-rozmowy-ku9i98m7/grupa… · zrobiono: — · skutek: —
 
+## Programy kroków
+
+- `npm test`, `npm test`, działa
+- git, git --version, działa
+- python3, python3 --version, działa
+- gitleaks, gitleaks version, działa
+- npm, npm --version, działa
+- node, node --version, działa
+- playwright, command -v playwright, brak programu: kod 127; narzędzia testów w przeglądarce dokłada kawałek S-01
+
 ## Koszty kroków
 
 | Krok | Sesja | Początek | Czas (s) | Model | Wejście | Wyjście | Odczyt cache | Zapis cache | Największy kontekst | Koszt USD | Czas modelu (s) | Czas narzędzi (s) | Testy | Pełne testy | Czas testów (s) | Pierwszy kontekst | Obroty | Pomocnicy | Poziom |
@@ -135,6 +148,7 @@ Opis Maestro:
 | przygotowanie-posiedzenia | 8e56acf6-c4b8-4de9-abcd-d74148adfa1e | 2026-12-12T18:29:39+00:00 | 188 | claude-sonnet-5-5 | 32 | 26080 | 965062 | 73398 | 83524 | 0.6510 | 186 | 2 | 0 | 0 | 0 | 31380 | 21 | 0 | high |
 | szkielet | 8f986582-7073-4ca5-b529-22397732a98b | 2026-12-12T18:36:31+00:00 | 42 | claude-sonnet-5-5 | 13 | 5487 | 301680 | 45991 | 56117 | 0.2690 | 40 | 1 | 1 | 1 | 1 | 30338 | 11 | 0 | high |
 | roadmapa | a3feb259-dab9-4093-954d-3000ded4e55f | 2026-12-12T18:37:22+00:00 | 99 | claude-sonnet-5-5 | 17 | 13411 | 594025 | 93373 | 103499 | 0.5670 | 98 | 1 | 0 | 0 | 0 | 32548 | 17 | 0 | high |
+| plan-testow | 18733170-a4c6-4987-9c0c-9e852ef54733 | 2026-12-12T18:39:09+00:00 | 93 | claude-sonnet-5-5 | 17 | 12356 | 457455 | 61893 | 72019 | 0.4169 | 92 | 3 | 2 | 2 | 1 | 29177 | 26 | 0 | high |
 
 ## Pierwszy kawałek
 
