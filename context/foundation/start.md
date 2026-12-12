@@ -223,3 +223,20 @@ Opis Maestro:
   - Tymczasowe na stałe: nic
   - Odrzucone prostsze warianty: (a) przejęcie bez testów — zmiany nie byłyby sprawdzone; (b) przejęcie bez zmian w repo — Factory nie miałaby jak sprawdzać zmian
 - Najbliżej konfliktu: nie zmieniać działającej strony, przechodzi, bo przejęcie niczego nie zmienia w jej zachowaniu.
+
+## Lista końcowa
+
+- Technologia: statyczna strona (HTML i CSS) z małym Workerem w JavaScripcie na Cloudflare Workers, testy `node --test`.
+- Uruchomienie i sprawdzenie: polecenie sprawdzające `npm test` w kontenerze projektu skończyło się kodem 0 (3 testy przechodzą).
+- Pierwszy kawałek roadmapy: S-01 `testy-dzisiejszego-zachowania`: testy godzin, menu, „Zamów na wynos”, adresu kontrolnego i przepisów publikacji, plus opis uruchomienia w README.
+- Pytania rozstrzygnięte przez agenta: patrz `## Pytania do człowieka` (linie `rozstrzygnął: agent`).
+- Repo: https://github.com/luke-maestro/test-mam-tego-dosc-przejecie-20261212-182428-7974; start czeka w pull requeście https://github.com/luke-maestro/test-mam-tego-dosc-przejecie-20261212-182428-7974/pull/1 na scalenie przez właściciela.
+- Prośba z wiadomości przejęcia: brak
+- Podgląd: brak, bo przejęcie bez przystosowania nie uruchamia aplikacji na danych testowych (strona nie ma bazy ani danych, jest tylko podgląd gałęzi na koncie hostingu właściciela).
+- Czego nie będzie: Factory sama nie scala i nie publikuje (gałąź główna wymaga zatwierdzenia przez inną osobę), nie zmienia plików wdrożenia, ustawień usług ani testów w CI właściciela; każda sprawdzona zmiana czeka na jego zatwierdzenie.
+
+Żeby cała roadmapa poszła bez ciebie, przygotuj:
+- zgodę na jedno polecenie administratora (instalacja programu kontenerów) do terminala Hostingera (S-01)
+- prawdziwy adres systemu zamówień do prób, bez klucza i nieobowiązkowy (S-01)
+
+Po posiedzeniu dostępów wklej: `zrób S-01`
