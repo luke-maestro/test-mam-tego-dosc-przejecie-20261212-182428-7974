@@ -8,6 +8,33 @@ Repozytorium: https://github.com/luke-maestro/test-mam-tego-dosc-przejecie-20261
 
 > „Przejmij stronę mojej kawiarni i rozwijaj ją dalej.”
 
+Opis Maestro:
+
+**Problem.** Właściciel kawiarni chce, żeby Factory przejęła jego stronę na Cloudflare Workers i rozwijała ją dalej: „Przejmij stronę mojej kawiarni i rozwijaj ją dalej.”
+
+| Problem | Przyczyna | Dowód | Czym załatwiona |
+|---|---|---|---|
+| Każdą zmianę strony właściciel robi i publikuje sam | Repo ma testy i publikację przy każdym wysłaniu na `main`, ale nikt poza właścicielem go nie rozwija | `README.md:6` i `.github/workflows/start.yml:7` | krok 2 |
+| Czy podgląd gałęzi ma zostać | Właściciel o nim nie mówił | niewiadoma: czy właściciel używa podglądu z `.github/workflows/podglad.yml:6` | krok 2 |
+
+**Przykład.**
+1. Gość otwiera stronę kawiarni i widzi godziny otwarcia i menu, jak dziś.
+   - Sprawdzenie: test strony sprawdza godziny otwarcia i menu w `strona/index.html`.
+2. Właściciel prosi o zmianę strony, a Factory ją robi i sprawdza testami, zanim trafi do gości.
+   - Sprawdzenie: testy strony przechodzą na zmianie przed publikacją.
+
+**Po co w strategii.** Strona dalej publikuje się sama po wysłaniu na `main` (`.github/workflows/start.yml`) i pokazuje gościom godziny i menu; przejęcie tego nie psuje.
+
+**Czego nie zbuduję.**
+- Konkretnych zmian strony: „rozwijaj ją dalej” — każda zmiana idzie po przejęciu zwykłą drogą zmiany.
+
+**Czego nie wiem.**
+- Czy podgląd gałęzi ma zostać — rozstrzyga pytanie przejęcia.
+
+**Granice.** Nic nie kosztuje; kod idzie tylko do repo właściciela na GitHubie, a strona dalej na Cloudflare Workers.
+
+**Kogo dotyczy.** Goście kawiarni, którzy oglądają stronę w przeglądarce na telefonie albo komputerze, i właściciel, który ją zmienia. Problem u użytkownika: tak — właściciel prosi o przejęcie słowami „Przejmij stronę mojej kawiarni i rozwijaj ją dalej.”. Gdzie zmiana nie działa: plik — działa; baza lokalna — nie działa, bo strona nie ma bazy; baza w usłudze zewnętrznej — nie działa, bo strona nie ma bazy; komputer właściciela — działa; serwer — działa; hosting — działa; sklep — nie działa, bo strona nie jest w sklepie z aplikacjami; strona — działa; terminal — nie działa, bo goście oglądają stronę w przeglądarce; rozszerzenie przeglądarki — nie działa, bo to nie jest rozszerzenie przeglądarki; nowa — nie działa, bo to przejęcie istniejącego projektu; przejęta — działa; laboratorium — nie działa, bo to projekt człowieka, a nie laboratorium.
+
 ## Pytania do człowieka
 
 - rodzaj: kryterium · krok: prd · pytanie: Czy publikację z głównej gałęzi i podglądy gałęzi sprawdzać w scenariuszu pierwszej wersji, skoro Factory nie ma dostępu do kont publikacji właściciela? (widoczne) · rekomendacja: Wpisać krok z wyjątkiem: część techniczną sprawdza test plików przepływów publikacji, samą publikację właściciel zobaczy przy pierwszym wdrożeniu. · wybór: rekomendacja · rozstrzygnął: agent
@@ -112,3 +139,59 @@ Repozytorium: https://github.com/luke-maestro/test-mam-tego-dosc-przejecie-20261
 - zatwierdzenie: tak
 - ci: .github/workflows/podglad.yml (testy: nie, publikuje: tak); .github/workflows/start.yml (testy: tak, publikuje: tak); .github/workflows/testy.yml (testy: tak, publikuje: nie)
 - pracują inni: nie
+
+## Opis przejęcia
+
+**Problem.** Właściciel kawiarni chce, żeby Factory przejęła jego stronę na Cloudflare Workers i rozwijała ją dalej: „Przejmij stronę mojej kawiarni i rozwijaj ją dalej.”
+
+| Problem | Przyczyna | Dowód | Czym załatwiona |
+|---|---|---|---|
+| Każdą zmianę strony właściciel robi i publikuje sam | Repo ma testy i publikację przy każdym wysłaniu na `main`, ale nikt poza właścicielem go nie rozwija | `README.md:6` i `.github/workflows/start.yml:7` | krok 2 |
+| Czy podgląd gałęzi ma zostać | Właściciel o nim nie mówił | niewiadoma: czy właściciel używa podglądu z `.github/workflows/podglad.yml:6` | krok 2 · rozstrzygnął: agent — zostaje bez zmian |
+
+**Oczekiwany efekt.**
+- Strona działa po przejęciu tak jak dziś: godziny otwarcia, menu, przycisk „Zamów na wynos”, publikacja z `main` i podgląd gałęzi.
+- Każda następna zmiana strony przechodzi testy dzisiejszego zachowania, zanim trafi do gości.
+
+**Scenariusz człowieka.**
+1. Gość otwiera stronę kawiarni i widzi godziny otwarcia i menu, jak dziś.
+   - Sprawdzenie: godziny-i-menu · stan końcowy: strona pokazuje godziny otwarcia i menu z cenami · sprzątanie: nic nie tworzy
+2. Właściciel prosi o zmianę strony, a Factory ją robi i sprawdza testami, zanim trafi do gości.
+   - Sprawdzenie: testy-zmiany · stan końcowy: testy strony przechodzą na zmianie przed publikacją · sprzątanie: nic nie tworzy
+
+**Kogo dotyczy.** Goście kawiarni, którzy oglądają stronę w przeglądarce na telefonie albo komputerze, i właściciel, który ją zmienia.
+
+**Ograniczenia.**
+- Zachować: godziny, menu, „Zamów na wynos”, `/zamow`, `/zdrowie`, publikację z `main` i podgląd gałęzi.
+- Koszt: nic; kod idzie tylko do repo właściciela na GitHubie, a strona dalej na Cloudflare Workers.
+
+**Czego nie robimy.**
+- Konkretnych zmian strony: „rozwijaj ją dalej” — każda zmiana idzie po przejęciu zwykłą drogą zmiany.
+
+**Decyzje z góry.**
+- brak
+
+**Kryteria akceptacji.**
+
+- **C1.** Strona pokazuje godziny otwarcia i menu.
+  - Sprawdzenie: polecenie `npm test`
+  - Zakres testów: dwie rozdzielczości
+- **C2.** Przekierowanie „Zamów na wynos” (`/zamow`) i punkt zdrowia (`/zdrowie`) działają jak dziś.
+  - Sprawdzenie: polecenie `npm test`
+- **C3.** Zmiana strony przechodzi testy przed publikacją, a przepisy publikacji z `main` i podglądu gałęzi zostają w projekcie.
+  - Sprawdzenie: weryfikator — czyta workflow `testy`, `start` i `podglad` i widzi, że testy biegną na pull requeście, a publikacja i podgląd są na swoim miejscu
+
+**Ryzyko.** Niskie. Przejęcie nie zmienia zachowania strony.
+
+**Zgodność z piramidą.**
+- Po co: strona dalej publikuje się sama po wysłaniu na `main` (`.github/workflows/start.yml`) i pokazuje gościom godziny i menu; przejęcie tego nie psuje.
+- Zakłady: wzmacnia sprawdzanie zmian testami; nie łamie publikacji.
+- Granice:
+  - Instalacja: nic
+  - Pieniądze: nic
+  - Dane: nic
+  - Terminal człowieka: nic
+  - Nieodwracalne przed akceptacją: nic
+  - Tymczasowe na stałe: nic
+  - Odrzucone prostsze warianty: (a) przejęcie bez testów — zmiany nie byłyby sprawdzone; (b) przejęcie bez zmian w repo — Factory nie miałaby jak sprawdzać zmian
+- Najbliżej konfliktu: nie zmieniać działającej strony, przechodzi, bo przejęcie niczego nie zmienia w jej zachowaniu.
