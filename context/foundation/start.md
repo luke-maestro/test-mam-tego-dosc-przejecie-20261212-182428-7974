@@ -4,6 +4,10 @@
 
 ## Opis właściciela
 
+Repozytorium: https://github.com/luke-maestro/test-mam-tego-dosc-przejecie-20261212-182428-7974
+
+> „Przejmij stronę mojej kawiarni i rozwijaj ją dalej.”
+
 ## Pytania do człowieka
 
 ## Decyzje bez podstawy
