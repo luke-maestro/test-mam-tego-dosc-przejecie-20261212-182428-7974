@@ -117,6 +117,7 @@ Opis Maestro:
 
 - czas: 2026-12-12 18:32 · krok: akceptacja · powód: czeka na pytanie przejęcia: zacommitowany context/foundation/start.md nie ma w ## Akceptacja linii z kto: człowiek i akceptacja: przejęcie zapisanej po pytaniu o stan z commita 5f2f6bebfa27. Zadaj człowiekowi pytanie przejęcia według sekcji „Pytanie przejęcia” w /tmp/przebieg-rozmowy-ku9i98m7/grupa… · zrobiono: — · skutek: —
 - czas: 2026-12-12 18:34 · krok: akceptacja · powód: czeka na pytanie przejęcia: zacommitowany context/foundation/start.md nie ma w ## Akceptacja linii z kto: człowiek i akceptacja: przejęcie zapisanej po pytaniu o stan z commita ed5058794067. Zadaj człowiekowi pytanie przejęcia według sekcji „Pytanie przejęcia” w /tmp/przebieg-rozmowy-ku9i98m7/grupa… · zrobiono: — · skutek: —
+- czas: 2026-12-12 18:35 · krok: akceptacja · powód: czeka na pytanie przejęcia: zacommitowany context/foundation/start.md nie ma w ## Akceptacja linii z kto: człowiek i akceptacja: przejęcie zapisanej po pytaniu o stan z commita c6725e5c53ee. Zadaj człowiekowi pytanie przejęcia według sekcji „Pytanie przejęcia” w /tmp/przebieg-rozmowy-ku9i98m7/grupa… · zrobiono: — · skutek: —
 
 ## Koszty kroków
 
