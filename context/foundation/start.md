@@ -240,3 +240,9 @@ Opis Maestro:
 - prawdziwy adres systemu zamówień do prób, bez klucza i nieobowiązkowy (S-01)
 
 Po posiedzeniu dostępów wklej: `zrób S-01`
+
+## Pytania do właściciela
+
+- zbędne pytania: 0
+- niepełne pytania: 0
+- decyzje z upoważnienia: 0
